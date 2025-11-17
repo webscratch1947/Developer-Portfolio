@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Demo — Developer Portfolio</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* RESET */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial;
+      background:#0b0c0e;
+      color:#e6eef3;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.6;
+    }
+
+    /* container */
+    .site {
+      max-width:1200px;
+      margin:0 auto;
+      padding:28px 28px 80px;
+      position:relative;
+    }
+
+    /* NAV */
+    header.nav {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:40px;
+    }
+    .brand {
+      font-weight:900;
+      font-size:20px;
+      color:#fff;
+    }
+    nav.navlinks {
+      display:flex;
+      gap:28px;
+      align-items:center;
+      color:rgba(230,238,243,0.85);
+      font-weight:500;
+    }
+    nav.navlinks a{ color:inherit; text-decoration:none; font-size:15px; }
+    nav.navlinks a:hover{ color:#bfefff; }
+
+    /* HERO */
+    .hero {
+      display:flex;
+      gap:40px;
+      align-items:center;
+      padding:36px 0;
+    }
+    .hero-left{ flex:1; max-width:58%; }
+    .hero-right{ width:42%; display:flex; justify-content:flex-end; }
+
+    .label { color:rgba(230,238,243,0.22); font-weight:700; letter-spacing:2px; margin-bottom:8px; }
+    .headline { font-size:64px; font-weight:900; margin-bottom:10px; color:#fff; letter-spacing:-1px; }
+    .roles { color:rgba(190,230,255,0.9); margin-bottom:18px; font-weight:600; }
+    .cta { display:flex; gap:12px; margin-top:18px; }
+
+    .btn {
+      padding:12px 20px;
+      border-radius:8px;
+      font-weight:700;
+      text-decoration:none;
+      display:inline-block;
+    }
+    .btn.primary {
+      background:linear-gradient(90deg,#00d4ff,#ff7a18);
+      color:#04131a;
+      box-shadow:0 8px 30px rgba(0,212,255,0.06);
+    }
+    .btn.ghost {
+      border:1px solid rgba(255,255,255,0.08);
+      color:rgba(230,238,243,0.9);
+      background:transparent;
+    }
+
+    .hero-image {
+      width:420px;
+      height:420px;
+      border-radius:18px;
+      overflow:hidden;
+      box-shadow:0 30px 80px rgba(0,0,0,0.6);
+      background:#0d0d10;
+    }
+    .hero-image img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+    /* ABOUT */
+    #about {
+      display:flex;
+      gap:40px;
+      align-items:center;
+      margin-top:80px;
+      padding:40px 0;
+    }
+    .about-left { flex:1.1; }
+    .about-right { flex:0.9; display:flex; justify-content:flex-start; }
+    #about h2 { font-size:40px; font-weight:900; margin-bottom:12px; text-align:center; }
+    #about p { color:rgba(230,238,243,0.86); margin-bottom:14px; font-size:16px; }
+    .about-img {
+      width:420px;
+      border-radius:16px;
+      overflow:hidden;
+      box-shadow:0 30px 80px rgba(0,0,0,0.6);
+      background:#0d0d10;
+    }
+    .about-img img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+    /* PROJECTS */
+    #projects { margin-top:70px; }
+    #projects h2 { font-size:44px; font-weight:900; margin-bottom:28px; text-align:center; }
+    .project-grid {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:26px;
+    }
+    .project {
+      background:#0f1113;
+      border-radius:14px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.04);
+      box-shadow:0 10px 30px rgba(0,0,0,0.6);
+      display:flex;
+      flex-direction:column;
+    }
+    .project .media {
+      width:100%;
+      height:190px;
+      overflow:hidden;
+      border-bottom:1px solid rgba(255,255,255,0.03);
+    }
+    .project .media img{ width:100%; height:100%; object-fit:cover; display:block; }
+    .project .body { padding:18px; flex:1; display:flex; flex-direction:column; gap:8px; }
+    .badges { display:flex; gap:8px; margin-bottom:6px; }
+    .badge { font-size:12px; padding:6px 8px; border-radius:999px; background:rgba(0,212,255,0.08); color:#9beaf6; font-weight:700; }
+    .project h3 { font-size:18px; font-weight:800; margin-top:2px; color:#fff; }
+    .project p.desc { color:rgba(230,238,243,0.72); font-size:14px; margin-top:6px; flex:1; }
+    .project a.view { margin-top:8px; color:#46d3ef; text-decoration:none; font-weight:700; }
+
+    /* SKILLS */
+    #skills { margin-top:70px; padding:40px 0; text-align:center; }
+    #skills h2{ font-size:36px; font-weight:900; margin-bottom:26px; }
+    .skill-row { display:flex; gap:18px; justify-content:center; flex-wrap:wrap; }
+    .skill {
+      width:110px; height:110px;
+      border-radius:14px;
+      background:#0f1113;
+      border:1px solid rgba(255,255,255,0.03);
+      display:flex; align-items:center; justify-content:center; flex-direction:column;
+      box-shadow:0 8px 30px rgba(0,0,0,0.45);
+      color:#bfefff; font-weight:700;
+    }
+    .skill .label{ margin-top:8px; font-size:13px; color:rgba(230,238,243,0.92); }
+
+    /* CONTACT */
+    #contact { margin-top:70px; text-align:center; padding-top:20px; }
+    #contact h2{ font-size:30px; font-weight:900; margin-bottom:14px; }
+    .icons { display:flex; gap:18px; justify-content:center; margin-top:16px; }
+    .icon {
+      width:54px; height:54px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+      background:#0f1113; border:1px solid rgba(255,255,255,0.03);
+      box-shadow:0 8px 30px rgba(0,0,0,0.45);
+      color:#9fdff6;
+    }
+
+    /* Footer small */
+    footer { margin-top:40px; text-align:center; color:rgba(230,238,243,0.35); font-size:13px; }
+
+    /* RESPONSIVE */
+    @media (max-width:1100px){
+      .project-grid { grid-template-columns:repeat(2,1fr); }
+      .hero { flex-direction:column; }
+      .hero-left{ max-width:100%; }
+      .hero-right{ width:100%; justify-content:center; margin-top:18px;}
+      .hero-image{ width:360px; height:360px; }
+      .about-img{ width:320px; }
+    }
+    @media (max-width:720px){
+      .project-grid { grid-template-columns:1fr; }
+      .hero-image{ width:100%; height:300px; border-radius:12px; }
+      .hero-right{ order:2; }
+      .hero-left{ order:1; }
+      header.nav { flex-direction:column; gap:14px; align-items:flex-start; }
+      nav.navlinks { gap:12px; flex-wrap:wrap; }
+      .about { flex-direction:column; }
+      #about { flex-direction:column-reverse; gap:18px; }
+      .about-img{ width:100%; height:260px; }
+    }
+
+    /* small helpers */
+    .muted{ color:rgba(230,238,243,0.66) }
+  </style>
+</head>
+<body>
+
+  <div class="site">
+
+    <!-- NAV -->
+    <header class="nav" aria-label="Main navigation">
+      <div class="brand">Demo</div>
+      <nav class="navlinks" aria-label="Site links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="hero" aria-label="Hero">
+      <div class="hero-left">
+        <div class="label">Developer Portfolio</div>
+        <h1 class="headline">Hi, I'm Demo</h1>
+        <div class="roles">Web Developer • App Developer • AI Expert</div>
+        <div class="cta">
+          <a class="btn primary" href="#projects">View Projects</a>
+          <a class="btn ghost" href="#contact">Contact Me</a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <figure class="hero-image" role="img" aria-label="Developer at desk">
+          <img src="image copy 3.png" alt="Developer desk">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" aria-label="About me">
+      <div class="about-left">
+        <h2>About Me</h2>
+        <p>I am a passionate developer with a knack for creating clean, efficient, and user-friendly digital experiences. My expertise spans across the full stack of web and mobile application development.</p>
+        <p>With a strong foundation in modern frameworks and a keen eye for design, I specialize in bringing ideas to life, from initial concept to a fully polished product. I also leverage the power of AI to build smarter, more intuitive websites and applications that push the boundaries of what's possible.</p>
+        <p>Whether it's building a responsive website, a feature-rich mobile app, or integrating intelligent systems, I am dedicated to delivering high-quality solutions that meet both user needs and business goals.</p>
+      </div>
+
+      <div class="about-right">
+        <div class="about-img">
+          <img src="https://images.unsplash.com/photo-1517433456452-f9633a875f6f?auto=format&fit=crop&w=1200&q=80" alt="Coding workspace">
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" aria-label="Projects">
+      <h2>My Projects</h2>
+
+      <div class="project-grid">
+
+        <article class="project">
+          <div class="media">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1400&q=80" alt="E-commerce">
+          </div>
+          <div class="body">
+            <div class="badges"><span class="badge">PC</span><span class="badge">AI</span></div>
+            <h3>AI-Powered E-commerce Platform</h3>
+            <p class="desc">A modern e-commerce site using AI for personalized recommendations and smart search capabilities.</p>
+            <a class="view" href="#">View Demo →</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="media">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80" alt="Travel app">
+          </div>
+          <div class="body">
+            <div class="badges"><span class="badge">Mobile</span><span class="badge">AI</span></div>
+            <h3>Smart Travel Planner App</h3>
+            <p class="desc">An intelligent mobile app that helps users plan their trips, discover new destinations, and create personalized itineraries.</p>
+            <a class="view" href="#">View Demo →</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="media">
+            <img src="image copy 4.png" alt="Stock dashboard">
+          </div>
+          <div class="body">
+            <div class="badges"><span class="badge">PC</span><span class="badge">AI</span></div>
+            <h3>Real-Time Stock Market Dashboard</h3>
+            <p class="desc">A dynamic web application that displays real-time stock market data, with interactive charts and a personalized watchlist.</p>
+            <a class="view" href="#">View Demo →</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="media">
+            <img src="image copy 5.png" alt="Music workspace">
+          </div>
+          <div class="body">
+            <div class="badges"><span class="badge">PC</span></div>
+            <h3>Music Management Studio</h3>
+            <p class="desc">A web app for music creators to upload, manage, and share tracks with analytics and collaborative tools.</p>
+            <a class="view" href="#">View Demo →</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="media">
+            <img src="image copy 6.png" alt="Analytics">
+          </div>
+          <div class="body">
+            <div class="badges"><span class="badge">PC</span></div>
+            <h3>Data Visualization Dashboard</h3>
+            <p class="desc">A powerful analytics dashboard visualizing large datasets with charts, filters and export features.</p>
+            <a class="view" href="#">View Demo →</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="media">
+            <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1400&q=80" alt="Code">
+          </div>
+          <div class="body">
+            <div class="badges"><span class="badge">PC</span></div>
+            <h3>Developer Tools & CLI</h3>
+            <p class="desc">A suite of developer tools including CLI utilities for automation and workflow optimization.</p>
+            <a class="view" href="#">View Demo →</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" aria-label="Skills">
+      <h2>Skills & Technologies</h2>
+      <div class="skill-row">
+        <div class="skill"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden><path d="M12 2l2.9 8.9h9.1l-7.4 5.4L19 24 12 18.7 5 24l2.4-7.7L0 10.9h9.1L12 2z" fill="#61dafb"/></svg><div class="label">React</div></div>
+        <div class="skill"><svg width="36" height="36" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="4" fill="#3178c6"/></svg><div class="label">TypeScript</div></div>
+        <div class="skill"><svg width="36" height="36" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#306998"/></svg><div class="label">Python</div></div>
+        <div class="skill"><svg width="36" height="36" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="4" fill="#3c873a"/></svg><div class="label">Node.js</div></div>
+        <div class="skill"><svg width="36" height="36" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#f24e1e"/></svg><div class="label">Figma</div></div>
+        <div class="skill"><svg width="36" height="36" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="4" fill="#47a248"/></svg><div class="label">MongoDB</div></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" aria-label="Contact">
+      <h2>Get In Touch</h2>
+      <p class="muted">I'm currently open to new opportunities and collaborations. Feel free to reach out!</p>
+
+      <div class="icons" aria-hidden>
+        <div class="icon" title="Email">✉️</div>
+        <div class="icon" title="GitHub">🐙</div>
+        <div class="icon" title="LinkedIn">in</div>
+        <div class="icon" title="Location">📍</div>
+      </div>
+    </section>
+
+    <footer>
+      © Demo — Developer Portfolio
+    </footer>
+
+  </div>
+
+  <!-- optional small script for simple smooth scroll -->
+  <script>
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const href = a.getAttribute('href');
+        if(href.length>1){
+          e.preventDefault();
+          const el = document.querySelector(href);
+          if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      });
+    });
+  </script>
+</body>
+</html>
